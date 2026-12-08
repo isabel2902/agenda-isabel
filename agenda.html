@@ -86,3 +86,19 @@ setupCanvas(document.querySelector('canvas'));
 };
 render();
 </script>
+<style>
+#spread:not(.single) .page:first-child{
+flex:4 1 0;
+}
+#spread:not(.single) .page:nth-child(3){
+flex:1 1 125px;
+}
+#spread:not(.single) .day{
+flex:1 1 0;
+min-width:0;
+}
+.notes{
+flex:0 0 125px;
+}
+</style>
+
