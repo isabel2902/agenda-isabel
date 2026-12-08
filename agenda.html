@@ -49,3 +49,40 @@ colorAgenda();
 };
 colorAgenda();
 </script>
+<style>
+.day{background:#ecd3a2}
+.day.vacation{background:#803e4c;color:#fff1df}
+.day.holiday{background:#c49a60}
+.day.reprise{background:#936747;color:#fff1df}
+.day[data-banner]::after{display:none!important}
+.day.vacation .time,.day.reprise .time{color:#fff1df}
+.marker:not(:empty){
+border:1px solid currentColor;
+border-radius:4px;
+padding:4px;
+margin-top:4px;
+color:inherit;
+font-weight:bold;
+}
+.notes textarea{height:624px}
+</style>
+<script>
+const vintageRender=render;
+render=function(){
+if(dow(selected)>4)selected=add(week,4);
+vintageRender();
+document.querySelectorAll('.day').forEach((d,i)=>{
+if(i>4){d.remove();return}
+d.querySelectorAll('.slot').forEach(row=>{
+if(row.querySelector('.time').textContent<'13:00')row.remove();
+});
+if(d.dataset.banner){
+d.querySelector('.marker').textContent=d.dataset.banner;
+}
+});
+Array.from($('days').children).slice(5).forEach(b=>b.remove());
+$('week').textContent=fmt(week)+' – '+fmt(add(week,4))+' '+week.slice(0,4);
+setupCanvas(document.querySelector('canvas'));
+};
+render();
+</script>
